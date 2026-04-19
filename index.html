@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>H5图片裁剪工具</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>图片裁剪工具</h1>
+        </header>
+
+        <main class="main-content">
+            <!-- 上传区域 -->
+            <div class="upload-section" id="uploadSection">
+                <div class="upload-box" id="uploadBox">
+                    <div class="upload-icon">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#667eea" stroke-width="2">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="17 8 12 3 7 8"></polyline>
+                            <line x1="12" y1="3" x2="12" y2="15"></line>
+                        </svg>
+                    </div>
+                    <p class="upload-text">点击或拖拽上传图片</p>
+                    <p class="upload-hint">支持 JPG、PNG、GIF 格式</p>
+                    <input type="file" id="fileInput" accept="image/*" hidden>
+                </div>
+            </div>
+
+            <!-- 加载动画 -->
+            <div class="loading-overlay" id="loadingOverlay" style="display: none;">
+                <div class="loading-spinner"></div>
+                <p class="loading-text">加载中...</p>
+            </div>
+
+            <!-- 编辑区域 -->
+            <div class="editor-section" id="editorSection" style="display: none;">
+                <!-- 裁剪预览区 -->
+                <div class="preview-wrapper">
+                    <div class="preview-container" id="previewContainer">
+                        <div class="image-wrapper" id="imageWrapper">
+                            <img id="previewImage" alt="预览图片">
+                        </div>
+                        <!-- 裁剪框 -->
+                        <div class="crop-box" id="cropBox">
+                            <div class="crop-overlay crop-top" id="cropTop"></div>
+                            <div class="crop-overlay crop-bottom" id="cropBottom"></div>
+                            <div class="crop-overlay crop-left" id="cropLeft"></div>
+                            <div class="crop-overlay crop-right" id="cropRight"></div>
+                            <!-- 调整点 -->
+                            <div class="resize-handle handle-top-left" id="handleTL"></div>
+                            <div class="resize-handle handle-top-center" id="handleTC"></div>
+                            <div class="resize-handle handle-top-right" id="handleTR"></div>
+                            <div class="resize-handle handle-center-left" id="handleCL"></div>
+                            <div class="resize-handle handle-center-right" id="handleCR"></div>
+                            <div class="resize-handle handle-bottom-left" id="handleBL"></div>
+                            <div class="resize-handle handle-bottom-center" id="handleBC"></div>
+                            <div class="resize-handle handle-bottom-right" id="handleBR"></div>
+                            <!-- 网格线 -->
+                            <div class="grid-lines" id="gridLines">
+                                <div class="grid-line grid-h" style="top: 33.33%;"></div>
+                                <div class="grid-line grid-h" style="top: 66.66%;"></div>
+                                <div class="grid-line grid-v" style="left: 33.33%;"></div>
+                                <div class="grid-line grid-v" style="left: 66.66%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 控制面板 -->
+                <div class="control-panel">
+                    <!-- 比例选择 -->
+                    <div class="control-group">
+                        <label class="control-label">裁剪比例</label>
+                        <div class="ratio-buttons">
+                            <button class="ratio-btn" data-ratio="free" id="ratioFree">自由</button>
+                            <button class="ratio-btn" data-ratio="1:1">1:1</button>
+                            <button class="ratio-btn" data-ratio="4:3">4:3</button>
+                            <button class="ratio-btn" data-ratio="16:9">16:9</button>
+                        </div>
+                    </div>
+
+                    <!-- 旋转控制 -->
+                    <div class="control-group">
+                        <label class="control-label">旋转</label>
+                        <div class="action-buttons">
+                            <button class="action-btn" id="rotateLeft" title="逆时针旋转90°">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M1 4v6h6"></path>
+                                    <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+                                </svg>
+                            </button>
+                            <button class="action-btn" id="rotateRight" title="顺时针旋转90°">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M23 4v6h-6"></path>
+                                    <path d="M20.49 15a9 9 0 1 1-2.13-9.36L23 10"></path>
+                                </svg>
+                            </button>
+                            <button class="action-btn" id="rotate180" title="旋转180°">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M12 2v4"></path>
+                                    <path d="M12 18v4"></path>
+                                    <path d="M4.93 4.93l2.83 2.83"></path>
+                                    <path d="M16.24 16.24l2.83 2.83"></path>
+                                    <path d="M2 12h4"></path>
+                                    <path d="M18 12h4"></path>
+                                    <path d="M4.93 19.07l2.83-2.83"></path>
+                                    <path d="M16.24 7.76l2.83-2.83"></path>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 翻转控制 -->
+                    <div class="control-group">
+                        <label class="control-label">翻转</label>
+                        <div class="action-buttons">
+                            <button class="action-btn" id="flipH" title="水平翻转">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polyline points="17 3 21 7 17 11"></polyline>
+                                    <line x1="3" y1="7" x2="21" y2="7"></line>
+                                    <polyline points="7 13 3 17 7 21"></polyline>
+                                    <line x1="21" y1="17" x2="3" y2="17"></line>
+                                </svg>
+                            </button>
+                            <button class="action-btn" id="flipV" title="垂直翻转">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polyline points="11 17 15 21 19 17"></polyline>
+                                    <line x1="15" y1="3" x2="15" y2="21"></line>
+                                    <polyline points="5 7 9 3 13 7"></polyline>
+                                    <line x1="9" y1="21" x2="9" y2="3"></line>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 操作按钮 -->
+                    <div class="action-group">
+                        <button class="btn btn-secondary" id="resetBtn">重置</button>
+                        <button class="btn btn-primary" id="cropBtn">裁剪预览</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 结果预览区域 -->
+            <div class="result-section" id="resultSection" style="display: none;">
+                <div class="result-preview">
+                    <h3 class="result-title">裁剪结果</h3>
+                    <div class="result-image-wrapper">
+                        <img id="resultImage" alt="裁剪结果">
+                    </div>
+                    <div class="result-actions">
+                        <button class="btn btn-secondary" id="backBtn">返回编辑</button>
+                        <button class="btn btn-primary" id="downloadBtn">下载图片</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
