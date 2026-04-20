@@ -205,42 +205,14 @@ body {
     border: 2px solid #fff;
     cursor: move;
     touch-action: none;
+    background-color: rgba(255, 255, 255, 0.01);
+    z-index: 5;
 }
 
 .crop-overlay {
     position: absolute;
     background-color: rgba(0, 0, 0, 0.5);
     pointer-events: none;
-}
-
-.crop-top {
-    top: 0;
-    left: 0;
-    right: 0;
-    height: var(--crop-top, 0);
-}
-
-.crop-bottom {
-    bottom: 0;
-    left: 0;
-    right: 0;
-    height: var(--crop-bottom, 0);
-}
-
-.crop-left {
-    top: var(--crop-top, 0);
-    left: 0;
-    width: var(--crop-left, 0);
-    bottom: var(--crop-bottom, 0);
-    height: auto;
-}
-
-.crop-right {
-    top: var(--crop-top, 0);
-    right: 0;
-    width: var(--crop-right, 0);
-    bottom: var(--crop-bottom, 0);
-    height: auto;
 }
 
 /* 调整点 */
