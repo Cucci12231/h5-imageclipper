@@ -215,7 +215,8 @@ class ImageCropper {
         const containerWidth = containerRect.width;
         const containerHeight = containerWidth * 0.75;
         
-        const isRotated90 = Math.abs(this.currentRotation) === 90 || Math.abs(this.currentRotation) === 270;
+        const normalizedRotation = ((this.currentRotation % 360) + 360) % 360;
+        const isRotated90 = normalizedRotation === 90 || normalizedRotation === 270;
         let imgWidth, imgHeight;
         
         if (isRotated90) {
@@ -299,19 +300,36 @@ class ImageCropper {
         this.cropBoxEl.style.width = this.cropBox.width + 'px';
         this.cropBoxEl.style.height = this.cropBox.height + 'px';
         
-        this.cropTop.style.setProperty('--crop-top', this.cropBox.y + 'px');
-        this.cropBottom.style.setProperty('--crop-bottom', (this.imageDisplay.y + this.imageDisplay.height - this.cropBox.y - this.cropBox.height) + 'px');
-        this.cropLeft.style.setProperty('--crop-left', this.cropBox.x + 'px');
-        this.cropRight.style.setProperty('--crop-right', (this.imageDisplay.x + this.imageDisplay.width - this.cropBox.x - this.cropBox.width) + 'px');
+        const imgDisplay = this.imageDisplay;
+        const cropBox = this.cropBox;
         
-        this.cropTop.style.height = this.cropBox.y + 'px';
-        this.cropBottom.style.height = (this.imageDisplay.y + this.imageDisplay.height - this.cropBox.y - this.cropBox.height) + 'px';
-        this.cropLeft.style.width = this.cropBox.x + 'px';
-        this.cropLeft.style.top = this.cropBox.y + 'px';
-        this.cropLeft.style.bottom = (this.imageDisplay.y + this.imageDisplay.height - this.cropBox.y - this.cropBox.height) + 'px';
-        this.cropRight.style.width = (this.imageDisplay.x + this.imageDisplay.width - this.cropBox.x - this.cropBox.width) + 'px';
-        this.cropRight.style.top = this.cropBox.y + 'px';
-        this.cropRight.style.bottom = (this.imageDisplay.y + this.imageDisplay.height - this.cropBox.y - this.cropBox.height) + 'px';
+        this.cropTop.style.top = imgDisplay.y + 'px';
+        this.cropTop.style.left = imgDisplay.x + 'px';
+        this.cropTop.style.width = imgDisplay.width + 'px';
+        this.cropTop.style.height = (cropBox.y - imgDisplay.y) + 'px';
+        this.cropTop.style.right = 'auto';
+        this.cropTop.style.bottom = 'auto';
+        
+        this.cropBottom.style.top = (cropBox.y + cropBox.height) + 'px';
+        this.cropBottom.style.left = imgDisplay.x + 'px';
+        this.cropBottom.style.width = imgDisplay.width + 'px';
+        this.cropBottom.style.height = (imgDisplay.y + imgDisplay.height - cropBox.y - cropBox.height) + 'px';
+        this.cropBottom.style.right = 'auto';
+        this.cropBottom.style.bottom = 'auto';
+        
+        this.cropLeft.style.top = cropBox.y + 'px';
+        this.cropLeft.style.left = imgDisplay.x + 'px';
+        this.cropLeft.style.width = (cropBox.x - imgDisplay.x) + 'px';
+        this.cropLeft.style.height = cropBox.height + 'px';
+        this.cropLeft.style.right = 'auto';
+        this.cropLeft.style.bottom = 'auto';
+        
+        this.cropRight.style.top = cropBox.y + 'px';
+        this.cropRight.style.left = (cropBox.x + cropBox.width) + 'px';
+        this.cropRight.style.width = (imgDisplay.x + imgDisplay.width - cropBox.x - cropBox.width) + 'px';
+        this.cropRight.style.height = cropBox.height + 'px';
+        this.cropRight.style.right = 'auto';
+        this.cropRight.style.bottom = 'auto';
     }
 
     setRatio(ratio, isInitial = false) {
@@ -346,10 +364,7 @@ class ImageCropper {
     }
 
     rotate(degrees) {
-        this.currentRotation = (this.currentRotation + degrees) % 360;
-        if (this.currentRotation < 0) {
-            this.currentRotation += 360;
-        }
+        this.currentRotation += degrees;
         this.updateImageTransform();
         this.updateImageDisplay();
     }
@@ -526,7 +541,8 @@ class ImageCropper {
             const scaleX = this.originalImage.width / imgDisplay.width;
             const scaleY = this.originalImage.height / imgDisplay.height;
             
-            const isRotated90 = Math.abs(this.currentRotation) === 90 || Math.abs(this.currentRotation) === 270;
+            const normalizedRotation = ((this.currentRotation % 360) + 360) % 360;
+        const isRotated90 = normalizedRotation === 90 || normalizedRotation === 270;
             
             let cropX, cropY, cropW, cropH;
             
