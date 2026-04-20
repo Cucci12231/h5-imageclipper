@@ -213,36 +213,6 @@ body {
     pointer-events: none;
 }
 
-.crop-top {
-    top: 0;
-    left: 0;
-    right: 0;
-    height: var(--crop-top, 0);
-}
-
-.crop-bottom {
-    bottom: 0;
-    left: 0;
-    right: 0;
-    height: var(--crop-bottom, 0);
-}
-
-.crop-left {
-    top: var(--crop-top, 0);
-    left: 0;
-    width: var(--crop-left, 0);
-    bottom: var(--crop-bottom, 0);
-    height: auto;
-}
-
-.crop-right {
-    top: var(--crop-top, 0);
-    right: 0;
-    width: var(--crop-right, 0);
-    bottom: var(--crop-bottom, 0);
-    height: auto;
-}
-
 /* 调整点 */
 .resize-handle {
     position: absolute;
