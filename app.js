@@ -215,7 +215,8 @@ class ImageCropper {
         const containerWidth = containerRect.width;
         const containerHeight = containerWidth * 0.75;
         
-        const isRotated90 = Math.abs(this.currentRotation) === 90 || Math.abs(this.currentRotation) === 270;
+        const normalizedRotation = ((this.currentRotation % 360) + 360) % 360;
+        const isRotated90 = normalizedRotation === 90 || normalizedRotation === 270;
         let imgWidth, imgHeight;
         
         if (isRotated90) {
@@ -363,10 +364,7 @@ class ImageCropper {
     }
 
     rotate(degrees) {
-        this.currentRotation = (this.currentRotation + degrees) % 360;
-        if (this.currentRotation < 0) {
-            this.currentRotation += 360;
-        }
+        this.currentRotation += degrees;
         this.updateImageTransform();
         this.updateImageDisplay();
     }
@@ -543,7 +541,8 @@ class ImageCropper {
             const scaleX = this.originalImage.width / imgDisplay.width;
             const scaleY = this.originalImage.height / imgDisplay.height;
             
-            const isRotated90 = Math.abs(this.currentRotation) === 90 || Math.abs(this.currentRotation) === 270;
+            const normalizedRotation = ((this.currentRotation % 360) + 360) % 360;
+        const isRotated90 = normalizedRotation === 90 || normalizedRotation === 270;
             
             let cropX, cropY, cropW, cropH;
             
